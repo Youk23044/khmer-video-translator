@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khmer Video Translator · បកប្រែវីដេអូជាភាសាខ្មែរ</title>
+<meta name="description" content="Turn a Chinese or English video into a Khmer dubbed video with Khmer subtitles. Runs locally on your PC.">
+<style>
+  :root{--bg:#0b1020;--card:#141a2e;--card2:#1b2340;--line:#273154;--text:#e8ecff;--dim:#93a0c8;
+        --accent:#7c5cff;--accent2:#22d3ee;--ok:#34d399}
+  *{box-sizing:border-box}
+  body{margin:0;padding:0 18px 70px;min-height:100vh;color:var(--text);
+    background:radial-gradient(1100px 600px at 15% -10%,#23306b 0%,transparent 60%),
+               radial-gradient(900px 500px at 100% 0%,#3a1d5c 0%,transparent 55%),var(--bg);
+    font-family:"Segoe UI","Khmer OS Battambang","Leelawadee UI","Noto Sans Khmer",system-ui,sans-serif}
+  .wrap{max-width:980px;margin:0 auto}
+  header{padding:64px 0 26px;text-align:center}
+  .tag{display:inline-block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#8ee6f5;
+    border:1px solid #2b6bff55;background:#101733;padding:6px 12px;border-radius:99px;margin-bottom:18px}
+  h1{margin:0 0 12px;font-size:clamp(28px,4.6vw,46px);line-height:1.1;letter-spacing:-.8px}
+  h1 em{font-style:normal;color:#8ee6f5;text-shadow:0 0 30px #2b6bff77}
+  .lede{margin:0 auto;max-width:640px;color:var(--dim);font-size:16px;line-height:1.7}
+  .km{font-size:15px;color:#b9c4ea;margin-top:10px;line-height:1.9}
+  .card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);
+    border-radius:18px;padding:22px;margin-top:20px;box-shadow:0 24px 50px -32px #000}
+  h2{margin:0 0 14px;font-size:15px;letter-spacing:.02em;text-transform:uppercase;color:#aeb9dd}
+  video{width:100%;border-radius:12px;background:#000;display:block}
+  .caption{margin-top:10px;font-size:12.5px;color:#6f7ca6;line-height:1.6}
+  .voices{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+  .voice{background:#0e1430;border:1px solid var(--line);border-radius:12px;padding:12px}
+  .voice b{display:block;font-size:13px;margin-bottom:4px}
+  .voice span{display:block;font-size:11.5px;color:#7180aa;margin-bottom:9px;line-height:1.5}
+  audio{width:100%;height:34px}
+  ol.steps{margin:0;padding-left:22px;color:var(--dim);line-height:2}
+  ol.steps b{color:var(--text)}
+  .engines{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .chip{font-size:11.5px;padding:6px 11px;border-radius:99px;border:1px solid var(--line);background:#0e1430;color:#93a0c8}
+  pre{background:#0a1024;border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow:auto;
+    font-size:12.5px;line-height:1.75;color:#c8d2f5;margin:12px 0 0}
+  .note{border-left:3px solid #f59e0b;padding:10px 0 10px 14px;color:#c9b585;font-size:13px;line-height:1.7;margin-top:16px}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+  .feat{font-size:13.5px;color:var(--dim);line-height:1.7}
+  .feat b{color:var(--text);display:block;margin-bottom:3px}
+  footer{text-align:center;color:#5d6a91;font-size:12px;margin-top:34px;line-height:1.8}
+  a{color:#8ee6f5;text-decoration:none;border-bottom:1px dotted #8ee6f5}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="tag">Runs on your own PC · no API key</div>
+    <h1>Khmer <em>Video Translator</em></h1>
+    <p class="lede">Feed it a Chinese or English video — a file or a YouTube / TikTok / Facebook link —
+      and get back the same video dubbed in Khmer, with Khmer subtitles.</p>
+    <div class="km">អាប់ឡូតវីដេអូជាភាសាចិន ឬអង់គ្លេស → បកប្រែជាភាសាខ្មែរ ព្រមទាំងបញ្ចូលសំឡេងខ្មែរ</div>
+  </header>
+
+  <div class="card">
+    <h2>Real output — English in, Khmer out</h2>
+    <video controls playsinline preload="metadata" poster="" src="/samples/demo_en_khmer.mp4"></video>
+    <div class="caption">A 10-second English clip dubbed by this tool. The Khmer voice was fitted to the
+      original timing; the picture was copied without re-encoding.</div>
+  </div>
+
+  <div class="card">
+    <h2>Khmer voices you can pick</h2>
+    <div class="voices">
+      <div class="voice">
+        <b>Male — Piseth</b>
+        <span>Deep narrator, slow delivery. Default for story and explainer videos.</span>
+        <audio controls preload="none" src="/samples/voice_male.mp3"></audio>
+      </div>
+      <div class="voice">
+        <b>Female — Sreymom</b>
+        <span>Bright, faster recap style. Good for short clips and reviews.</span>
+        <audio controls preload="none" src="/samples/voice_female.mp3"></audio>
+      </div>
+      <div class="voice">
+        <b>Female — softer</b>
+        <span>Same voice, warmer tone, a touch slower. Nice for long narration.</span>
+        <audio controls preload="none" src="/samples/voice_female_soft.mp3"></audio>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><b>Listen</b> — speech is transcribed locally with whisper.cpp; Chinese or English is
+        detected automatically.</li>
+      <li><b>Translate</b> — lines go to Khmer in batches, cached, with a second provider as backup
+        when the first one throttles.</li>
+      <li><b>Speak</b> — each Khmer line is voiced with Microsoft Edge TTS and time-fitted to its slot.</li>
+      <li><b>Deliver</b> — the new audio is muxed into your video, plus a <code>.srt</code> subtitle file.</li>
+    </ol>
+    <div class="engines">
+      <span class="chip">whisper.cpp</span><span class="chip">Google Translate</span>
+      <span class="chip">MyMemory fallback</span><span class="chip">Edge TTS · km-KH</span>
+      <span class="chip">ffmpeg</span><span class="chip">yt-dlp</span>
+    </div>
+    <div class="note"><b>Why there is no demo button here:</b> the tool needs ffmpeg, a 141 MB speech
+      model and minutes of CPU time per video, so it cannot run inside Vercel's serverless functions.
+      This page is the showcase; the real app runs on a normal computer.</div>
+  </div>
+
+  <div class="card">
+    <h2>Run it on your machine</h2>
+    <div class="grid2">
+      <div class="feat"><b>What you need</b>
+        Windows with Python 3.11+, and about 600 MB of disk for the engine files. Internet for
+        translation and the Khmer voice.</div>
+      <div class="feat"><b>How long it takes</b>
+        A 30-second clip: ~15 seconds. The same video again: ~4 seconds, thanks to the cache.</div>
+    </div>
+<pre>git clone &lt;this repo&gt;
+cd khmer-video-translator
+pip install edge-tts yt-dlp
+winget install --id Gyan.FFmpeg -e --accept-source-agreements --accept-package-agreements
+
+curl.exe -L -o whisper.zip https://github.com/ggml-org/whisper.cpp/releases/download/v1.7.6/whisper-bin-x64.zip
+Expand-Archive whisper.zip -DestinationPath bin\whisper -Force
+
+curl.exe -L -o models\ggml-base.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.bin
+python app.py</pre>
+  </div>
+
+  <footer>
+    Chinese / English → Khmer dubbing · Khmer subtitles · download-only mode<br>
+    Speech recognition runs offline; translation and voice need internet.
+  </footer>
+</div>
+</body>
+</html>
