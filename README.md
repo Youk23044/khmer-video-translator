@@ -14,15 +14,9 @@ No API key, no paid service. Everything runs on this PC.
 
 ## Start it
 
-Double-click **`run.bat`** — or:
-
-```powershell
-cd C:\Users\ASUS\Documents\Strata\Workspace\khmer-video-translator
-python app.py
-```
-
-The page opens at <http://127.0.0.1:8765/>. Leave the console window open;
-closing it stops the tool.
+Start-up steps are deliberately not documented in this repository.
+The tool runs on a normal PC; it needs local engine files that are not
+committed here.
 
 ## How to use
 
@@ -153,23 +147,9 @@ khmer-video-translator/
 
 ## Setting up a fresh clone
 
-`models/` and `bin/whisper/` are too big for GitHub, so they are not committed.
-After `git clone`, run these once from the project folder:
-
-```powershell
-pip install edge-tts yt-dlp
-winget install --id Gyan.FFmpeg -e --accept-source-agreements --accept-package-agreements
-
-# whisper.cpp Windows build
-curl.exe -L -o whisper.zip https://github.com/ggml-org/whisper.cpp/releases/download/v1.7.6/whisper-bin-x64.zip
-Expand-Archive whisper.zip -DestinationPath bin\whisper -Force
-Remove-Item whisper.zip
-
-# multilingual speech model (141 MB)
-curl.exe -L -o models\ggml-base.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.bin
-
-python app.py
-```
+Nothing to install from this repo: the speech engine, the 141 MB model and the
+FFmpeg build are intentionally **not** published here, so a clone contains the
+code only. Setup notes stay local to the machine that runs the tool.
 
 Already tested here: a 9-second Chinese clip and a 10-second English clip both
 produced a dubbed video with Khmer voice and Khmer subtitles in under 40 seconds,

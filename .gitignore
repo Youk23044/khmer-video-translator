@@ -1,6 +1,9 @@
-# Downloaded tools and models — see "Setting up a fresh clone" in README
+# Downloaded tools and models (never published)
 models/
 bin/whisper/
+
+# Local-only setup notes
+SETUP.local.md
 
 # Runtime data
 jobs/

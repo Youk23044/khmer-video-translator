@@ -105,24 +105,16 @@
   </div>
 
   <div class="card">
-    <h2>Run it on your machine</h2>
+    <h2>It runs on a PC, not in the cloud</h2>
     <div class="grid2">
-      <div class="feat"><b>What you need</b>
-        Windows with Python 3.11+, and about 600 MB of disk for the engine files. Internet for
+      <div class="feat"><b>What it needs</b>
+        A Windows PC with Python, FFmpeg and about 600 MB of engine files. Internet for
         translation and the Khmer voice.</div>
       <div class="feat"><b>How long it takes</b>
         A 30-second clip: ~15 seconds. The same video again: ~4 seconds, thanks to the cache.</div>
     </div>
-<pre>git clone &lt;this repo&gt;
-cd khmer-video-translator
-pip install edge-tts yt-dlp
-winget install --id Gyan.FFmpeg -e --accept-source-agreements --accept-package-agreements
-
-curl.exe -L -o whisper.zip https://github.com/ggml-org/whisper.cpp/releases/download/v1.7.6/whisper-bin-x64.zip
-Expand-Archive whisper.zip -DestinationPath bin\whisper -Force
-
-curl.exe -L -o models\ggml-base.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.bin
-python app.py</pre>
+    <div class="note" style="border-color:#7c5cff;color:#b3bbdd">Start-up and installation steps
+      are not published — this page shows the tool and its output, not a distributed download.</div>
   </div>
 
   <footer>
