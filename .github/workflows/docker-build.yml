@@ -1,0 +1,29 @@
+name: docker build
+
+# Builds the deploy image on GitHub's runners, so a broken Dockerfile shows up
+# here instead of as a failed deploy on the host.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build image
+        run: docker build -t khmer-video-translator:ci .
+
+      - name: Smoke test the container
+        run: |
+          docker run -d --name kvt -p 7860:7860 khmer-video-translator:ci
+          for i in $(seq 1 30); do
+            sleep 2
+            if curl -fsS http://127.0.0.1:7860/api/meta > /tmp/meta.json; then
+              echo "app answered:"; cat /tmp/meta.json; exit 0
+            fi
+          done
+          echo "container did not answer"; docker logs kvt; exit 1

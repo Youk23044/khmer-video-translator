@@ -14,10 +14,11 @@ RUN apt-get update \
       ffmpeg ca-certificates curl git cmake build-essential \
  && rm -rf /var/lib/apt/lists/*
 
-# whisper.cpp CLI, built once at image build time.
+# whisper.cpp CLI, built once at image build time. whisper-cli is one of the
+# "examples", so WHISPER_BUILD_EXAMPLES has to stay ON or the target is missing.
 RUN git clone --depth 1 https://github.com/ggml-org/whisper.cpp /tmp/w \
  && cmake -S /tmp/w -B /tmp/w/build -DCMAKE_BUILD_TYPE=Release \
-      -DWHISPER_BUILD_EXAMPLES=OFF -DWHISPER_BUILD_TESTS=OFF \
+      -DWHISPER_BUILD_EXAMPLES=ON -DWHISPER_BUILD_TESTS=OFF \
       -DWHISPER_BUILD_SERVER=OFF \
  && cmake --build /tmp/w/build -j"$(nproc)" --target whisper-cli \
  && install -m 755 /tmp/w/build/bin/whisper-cli /usr/local/bin/whisper-cli \
