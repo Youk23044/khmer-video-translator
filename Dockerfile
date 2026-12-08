@@ -31,9 +31,10 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 
 # Base whisper model (~148 MB) baked in so the first job is not a cold download.
+# This is the mirror that answers without a token; ggml-org/whisper.cpp returns 401.
 RUN mkdir -p models jobs cache static \
  && curl -fsSL -o models/ggml-base.bin \
-      https://huggingface.co/ggml-org/whisper.cpp/resolve/main/ggml-base.bin
+      https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.bin
 
 EXPOSE 7860
 
