@@ -32,7 +32,20 @@ TTS_CACHE = os.path.join(CACHE_DIR, "tts")
 TRANS_CACHE_FILE = os.path.join(CACHE_DIR, "translations.json")
 os.makedirs(TTS_CACHE, exist_ok=True)
 
-WHISPER_CLI = os.path.join(BIN_DIR, "whisper", "Release", "whisper-cli.exe")
+def find_whisper() -> str:
+    """Locate the whisper.cpp CLI: bundled build first, then PATH."""
+    for parts in (("whisper", "Release", "whisper-cli.exe"),
+                  ("whisper", "Release", "whisper-cli"),
+                  ("whisper", "bin", "whisper-cli"),
+                  ("whisper", "whisper-cli")):
+        path = os.path.join(BIN_DIR, *parts)
+        if os.path.isfile(path):
+            return path
+    return shutil.which("whisper-cli") or os.path.join(
+        BIN_DIR, "whisper", "Release", "whisper-cli.exe")
+
+
+WHISPER_CLI = find_whisper()
 
 VOICES = {
     "female": "km-KH-SreymomNeural",
@@ -260,7 +273,7 @@ def transcribe(wav: str, model: str, lang: str, workdir: str, cb) -> tuple[str, 
     """Run whisper.cpp and return (detected_language, segments)."""
     if not os.path.isfile(WHISPER_CLI):
         raise RuntimeError(
-            "whisper-cli.exe is missing. Expected at: " + WHISPER_CLI)
+            "whisper-cli is missing. Expected at: " + WHISPER_CLI)
     if not os.path.isfile(model):
         raise RuntimeError("Whisper model missing: " + model)
 

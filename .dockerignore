@@ -1,0 +1,10 @@
+.git
+.gitignore
+models/
+bin/
+jobs/
+cache/
+__pycache__/
+*.pyc
+SETUP.local.md
+*.log

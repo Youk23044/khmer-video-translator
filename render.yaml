@@ -1,0 +1,10 @@
+# Render blueprint: New > Blueprint > pick this repo.
+# The web service builds the Dockerfile and gives a public https URL.
+services:
+  - type: web
+    name: khmer-video-translator
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    autoDeploy: true

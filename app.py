@@ -533,24 +533,32 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     os.makedirs(STATIC, exist_ok=True)
-    port = 8765
-    for candidate in range(8765, 8790):
+    # Local use binds the loopback; a host (Docker/Render/etc.) sets HOST=0.0.0.0
+    # and PORT, and keeps the browser closed.
+    host = os.environ.get("HOST", "127.0.0.1")
+    public = host not in ("127.0.0.1", "localhost", "")
+    want = int(os.environ.get("PORT", "8765"))
+    candidates = [want] if public else range(want, want + 25)
+    server = None
+    port = want
+    for candidate in candidates:
         try:
-            server = ThreadingHTTPServer(("127.0.0.1", candidate), Handler)
+            server = ThreadingHTTPServer((host, candidate), Handler)
             port = candidate
             break
         except OSError:
             continue
-    else:
-        raise SystemExit("No free port between 8765 and 8789")
+    if server is None:
+        raise SystemExit("No free port on %s near %d" % (host, want))
 
-    url = "http://127.0.0.1:%d/" % port
+    url = "http://%s:%d/" % ("127.0.0.1" if public else host, port)
     print("Khmer Video Translator")
     print("  ffmpeg : " + pipeline.FFMPEG)
     print("  whisper: " + pipeline.WHISPER_CLI)
     print("  yt-dlp : " + ("ready" if pipeline.YTDLP_AVAILABLE else "missing"))
     print("  open   : " + url)
-    threading.Timer(1.2, lambda: webbrowser.open(url)).start()
+    if not public and os.environ.get("NO_BROWSER") != "1":
+        threading.Timer(1.2, lambda: webbrowser.open(url)).start()
     try:
         server.serve_forever()
     except KeyboardInterrupt:
