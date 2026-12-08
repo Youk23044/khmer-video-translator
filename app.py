@@ -313,6 +313,14 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, fmt, *args):  # keep the console quiet
         pass
 
+    def handle_one_request(self):
+        # A visitor closing the tab mid-upload raises ConnectionResetError.
+        # Swallow it so one dropped client cannot take the server down.
+        try:
+            super().handle_one_request()
+        except (ConnectionResetError, ConnectionAbortedError, BrokenPipeError):
+            self.close_connection = True
+
     # -- helpers ---------------------------------------------------------- #
     def send_json(self, obj, code=200):
         payload = json.dumps(obj, ensure_ascii=False).encode()
