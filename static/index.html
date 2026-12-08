@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khmer Video Translator • បកប្រែវីដេអូជាភាសាខ្មែរ</title>
+<style>
+  :root{
+    --bg:#0b1020; --card:#141a2e; --card2:#1b2340; --line:#273154;
+    --text:#e8ecff; --dim:#93a0c8; --accent:#7c5cff; --accent2:#22d3ee;
+    --ok:#34d399; --err:#f87171;
+    font-synthesis:none;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; padding:28px 18px 60px; min-height:100vh;
+    background:radial-gradient(1100px 600px at 15% -10%,#23306b 0%,transparent 60%),
+               radial-gradient(900px 500px at 100% 0%,#3a1d5c 0%,transparent 55%),
+               var(--bg);
+    color:var(--text);
+    font-family:"Segoe UI","Khmer OS Battambang","Leelawadee UI","Noto Sans Khmer",system-ui,sans-serif;
+  }
+  .wrap{max-width:940px;margin:0 auto}
+  header{text-align:center;margin-bottom:26px}
+  h1{margin:0 0 6px;font-size:clamp(22px,3.4vw,34px);letter-spacing:-.5px}
+  h1 span{color:#8ee6f5;text-shadow:0 0 26px #2b6bff88}
+  .sub{color:var(--dim);font-size:14px}
+  .card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);
+        border-radius:16px;padding:18px;box-shadow:0 18px 40px -24px #000;margin-bottom:16px}
+  .drop{
+    border:1.6px dashed #38456f;border-radius:14px;padding:34px 18px;text-align:center;
+    cursor:pointer;transition:.18s;background:#101733
+  }
+  .drop:hover,.drop.over{border-color:var(--accent);background:#161f3d;transform:translateY(-1px)}
+  .drop .big{font-size:34px;line-height:1}
+  .drop h2{margin:10px 0 4px;font-size:16px;font-weight:600}
+  .drop p{margin:0;color:var(--dim);font-size:13px}
+  .file-name{margin-top:12px;font-size:13px;color:var(--accent2);word-break:break-all}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:16px}
+  label.f{display:block;font-size:12px;color:var(--dim);margin-bottom:6px;letter-spacing:.02em}
+  select,input[type=text]{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);
+    background:#0e1430;color:var(--text);font-size:14px;font-family:inherit}
+  .checks{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px;font-size:13px;color:var(--dim)}
+  .checks label{display:flex;align-items:center;gap:7px;cursor:pointer}
+  input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent)}
+  .or{display:flex;align-items:center;gap:12px;margin:18px 0 10px;color:#5f6d96;font-size:12px;letter-spacing:.04em}
+  .or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
+  #url{width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--line);
+       background:#0e1430;color:var(--text);font-size:13.5px;font-family:inherit}
+  #url::placeholder{color:#5a678f}
+  #url:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px #7c5cff22}
+  .go{
+    width:100%;margin-top:18px;padding:13px 18px;border:0;border-radius:12px;cursor:pointer;
+    font-size:15px;font-weight:650;color:#fff;letter-spacing:.2px;
+    background:linear-gradient(92deg,var(--accent),#4f7bff);
+    box-shadow:0 12px 26px -14px #6d5bff;transition:.15s
+  }
+  .go:hover:not(:disabled){filter:brightness(1.1)}
+  .go:disabled{opacity:.45;cursor:not-allowed}
+  .bar{height:9px;border-radius:99px;background:#0e1430;overflow:hidden;margin:14px 0 10px;border:1px solid var(--line)}
+  .bar>i{display:block;height:100%;width:0%;border-radius:99px;
+    background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width .4s ease}
+  .stages{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .chip{font-size:11.5px;padding:5px 10px;border-radius:99px;border:1px solid var(--line);
+    color:var(--dim);background:#0e1430}
+  .chip.on{color:#fff;border-color:var(--accent);background:#261f4d}
+  .chip.done{color:#0a1626;background:var(--ok);border-color:var(--ok);font-weight:600}
+  .msg{margin-top:10px;font-size:13px;color:var(--dim);min-height:18px}
+  .msg.err{color:var(--err)}
+  .files{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .dl{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--text);
+    background:#101733;border:1px solid var(--line);padding:10px 14px;border-radius:11px;font-size:13.5px}
+  .dl:hover{border-color:var(--accent2)}
+  .dl.primary{background:linear-gradient(92deg,#1f6b53,#227a4e);border-color:#2ea173}
+  video{width:100%;border-radius:12px;background:#000;margin-top:14px}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--dim);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
+  td.t{color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap;width:56px}
+  .km{line-height:1.75}
+  .src{color:var(--dim);font-size:12.5px;margin-top:2px}
+  .btnrow{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+  .btnrow .go{margin-top:0;flex:1 1 220px}
+  .go.alt{flex:0 1 170px;background:#101733;border:1px solid var(--line);color:var(--text);
+          box-shadow:none;font-weight:600}
+  .go.alt:hover:not(:disabled){border-color:var(--accent2);background:#161f3d;filter:none}
+  .go.alt:disabled{color:#5a678f}
+  .hide{display:none}
+  footer{text-align:center;color:#5d6a91;font-size:12px;margin-top:22px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Khmer <span>Video Translator</span></h1>
+    <div class="sub">អាប់ឡូតវីដេអូជាភាសាចិន ឬអង់គ្លេស → បកប្រែ និងបញ្ចូលសំឡេងខ្មែរ</div>
+  </header>
+
+  <div class="card" id="panel">
+    <div class="drop" id="drop">
+      <div class="big">🎬</div>
+      <h2>Drop a video or audio file here</h2>
+      <p>ឬចុចដើម្បីជ្រើសរើស — MP4, MOV, MKV, MP3, WAV, M4A · any size</p>
+      <div class="file-name" id="fname"></div>
+      <input type="file" id="file" accept="video/*,audio/*" class="hide">
+    </div>
+
+    <div class="or"><span>— or paste a link · ឬដាក់តំណ —</span></div>
+    <input type="text" id="url" placeholder="YouTube · TikTok · Facebook · Vimeo · Douyin · Bilibili …  https://">
+
+    <div class="grid">
+      <div>
+        <label class="f">Source language · ភាសាដើម</label>
+        <select id="lang">
+          <option value="auto">Detect automatically</option>
+          <option value="zh">Chinese · ចិន</option>
+          <option value="en">English · អង់គ្លេស</option>
+        </select>
+      </div>
+      <div>
+        <label class="f">Khmer voice · សំឡេងខ្មែរ</label>
+        <select id="voice">
+          <option value="male" selected>Male — Piseth, deep narrator</option>
+          <option value="female">Female — Sreymom, bright recap</option>
+        </select>
+      </div>
+      <div>
+        <label class="f">Speaking speed · ល្បឿន</label>
+        <select id="rate">
+          <option value="+0%">Normal</option>
+          <option value="+15%">Faster</option>
+          <option value="-10%">Slower</option>
+        </select>
+      </div>
+      <div>
+        <label class="f">Accuracy model · គំរូ</label>
+        <select id="model">
+          <option value="base" selected>Base — balanced</option>
+          <option value="tiny">Tiny — fastest</option>
+          <option value="small">Small — most accurate</option>
+        </select>
+      </div>
+      <div>
+        <label class="f">Site cookies (private links)</label>
+        <select id="cookies">
+          <option value="">none — public links only</option>
+          <option value="chrome">Use Chrome login</option>
+          <option value="edge">Use Edge login</option>
+          <option value="firefox">Use Firefox login</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="checks">
+      <label><input type="checkbox" id="keep"> Keep original sound low in background</label>
+      <label><input type="checkbox" id="burn"> Burn Khmer subtitles into video</label>
+    </div>
+
+    <div class="btnrow">
+      <button class="go" id="go" disabled>Translate to Khmer</button>
+      <button class="go alt" id="dbonly" disabled title="Download the link as-is, no translation">Download only</button>
+    </div>
+  </div>
+
+  <div class="card hide" id="prog">
+    <div class="bar"><i id="fill"></i></div>
+    <div class="stages" id="stages"></div>
+    <div class="msg" id="msg">Preparing…</div>
+  </div>
+
+  <div class="card hide" id="result">
+    <div id="player"></div>
+    <div class="files" id="files"></div>
+    <div id="tablewrap"></div>
+  </div>
+
+  <footer>
+    Runs entirely on your PC. Speech recognition: whisper.cpp · Translation: Google Translate ·
+    Khmer voice: Microsoft Edge TTS<br>No API key required.
+  </footer>
+</div>
+
+<script>
+const STAGES = [["download","Download"],["audio","Audio"],["transcribe","Transcribe"],["translate","Translate"],["tts","Khmer voice"],["mix","Timing"],["mux","Video"]];
+const $ = id => document.getElementById(id);
+let file = null, jobId = null, timer = null;
+
+function refreshGo(){
+  const hasLink = $("url").value.trim().length > 7;
+  $("go").disabled = !(hasLink || file);
+  $("dbonly").disabled = !hasLink;
+}
+
+const drop = $("drop"), input = $("file");
+drop.addEventListener("click", () => input.click());
+drop.addEventListener("dragover", e => { e.preventDefault(); drop.classList.add("over"); });
+drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+drop.addEventListener("drop", e => {
+  e.preventDefault(); drop.classList.remove("over");
+  if (e.dataTransfer.files.length) takeFile(e.dataTransfer.files[0]);
+});
+input.addEventListener("change", () => { if (input.files.length) takeFile(input.files[0]); });
+$("url").addEventListener("input", refreshGo);
+
+function takeFile(f){
+  file = f;
+  $("fname").textContent = f.name + "  ·  " + (f.size/1048576).toFixed(1) + " MB";
+  refreshGo();
+}
+
+function chipStates(active, doneSet, plan){
+  $("stages").innerHTML = STAGES.filter(([k]) => !plan || plan.includes(k)).map(([k,label]) => {
+    let cls = "chip";
+    if (doneSet.has(k)) cls += " done";
+    else if (k === active) cls += " on";
+    return `<span class="${cls}">${label}</span>`;
+  }).join("");
+}
+
+function resetPanels(text){
+  jobId = null;
+  $("go").disabled = true;
+  $("prog").classList.remove("hide");
+  $("result").classList.add("hide");
+  $("result").dataset.shown = "";
+  $("files").innerHTML = ""; $("player").innerHTML = ""; $("tablewrap").innerHTML = "";
+  $("fill").style.width = "1%";
+  $("msg").className = "msg";
+  $("msg").textContent = text;
+  chipStates(null, new Set(), null);
+}
+
+function readOpts(){
+  return {
+    lang: $("lang").value,
+    voice: $("voice").value,
+    rate: $("rate").value,
+    model: $("model").value,
+    keep_original: $("keep").checked,
+    burn_subs: $("burn").checked,
+    cookies: $("cookies").value
+  };
+}
+
+$("go").addEventListener("click", () => {
+  const link = $("url").value.trim();
+  if (link.length > 7) { sendLink(link); return; }
+  if (!file) return;
+  jobId = null;
+  resetPanels("Uploading " + file.name + " …");
+  chipStates("upload", new Set(), null);
+
+  const fd = new FormData();
+  fd.append("file", file);
+  const o = readOpts();
+  fd.append("lang", o.lang);
+  fd.append("voice", o.voice);
+  fd.append("rate", o.rate);
+  fd.append("model", o.model);
+  fd.append("cookies", o.cookies);
+  fd.append("keep_original", o.keep_original ? "1" : "0");
+  fd.append("burn_subs", o.burn_subs ? "1" : "0");
+
+  const xhr = new XMLHttpRequest();
+  xhr.open("POST", "/api/translate");
+  xhr.upload.onprogress = e => {
+    if (e.lengthComputable){
+      const p = Math.round(e.loaded / e.total * 100);
+      $("fill").style.width = Math.max(1, p * 0.04) + "%";
+      $("msg").textContent = "Uploading " + p + "% …";
+    }
+  };
+  xhr.onload = () => {
+    if (xhr.status !== 200){
+      let m = "Upload failed";
+      try { m = JSON.parse(xhr.responseText).error || m; } catch(e){}
+      fail(m); return;
+    }
+    jobId = JSON.parse(xhr.responseText).id;
+    poll();
+  };
+  xhr.onerror = () => fail("Connection lost during upload");
+  xhr.send(fd);
+});
+
+function sendLink(link, downloadOnly){
+  jobId = null;
+  resetPanels(downloadOnly ? "Downloading the video (no translation) …"
+                           : "Fetching the video from the link …");
+  chipStates("download", new Set(), ["download"]);
+  $("dbonly").disabled = true;
+  const o = readOpts();
+  o.url = link;
+  if (downloadOnly) o.download_only = true;
+  fetch("/api/fetch", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(o)
+  }).then(async r => {
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok){ fail(data.error || "Could not start the download"); return; }
+    jobId = data.id;
+    $("go").disabled = true;
+    poll();
+  }).catch(() => fail("Connection lost"));
+}
+
+$("dbonly").addEventListener("click", () => {
+  const link = $("url").value.trim();
+  if (link.length > 7) sendLink(link, true);
+});
+
+function fail(text){
+  $("msg").className = "msg err";
+  $("msg").textContent = text;
+  refreshGo();
+  clearInterval(timer);
+}
+
+function poll(){
+  clearInterval(timer);
+  timer = setInterval(async () => {
+    if (!jobId) return;
+    try {
+      const r = await fetch("/api/job?id=" + jobId);
+      if (!r.ok) return;
+      render(await r.json());
+    } catch(e){}
+  }, 900);
+}
+
+function render(job){
+  if (job.status === "error"){ fail(job.message || "Something went wrong"); return; }
+  const plan = job.plan || STAGES.map(s => s[0]);
+  const doneSet = new Set();
+  const idx = plan.indexOf(job.stage);
+  if (idx > 0) plan.slice(0, idx).forEach(k => doneSet.add(k));
+  if (job.status === "done") plan.forEach(k => doneSet.add(k));
+  chipStates(job.stage, doneSet, plan);
+
+  $("fill").style.width = (job.status === "done" ? 100 : Math.max(2, job.progress || 0)) + "%";
+  $("msg").className = "msg";
+  $("msg").textContent = (job.message || "") +
+    (job.status !== "done" ? "  (" + Math.round(job.progress || 0) + "%)" : "");
+
+  if (job.status === "done" && !$("result").dataset.shown){
+    $("result").dataset.shown = "1";
+    clearInterval(timer);
+    refreshGo();
+    showResult(job);
+  }
+}
+
+function showResult(job){
+  $("result").classList.remove("hide");
+  const outs = job.outputs || [];
+  const media = outs.filter(o => o.kind === "media");
+  if (media.length){
+    $("player").innerHTML = '<video controls playsinline src="/api/file?id=' + job.id +
+      '&f=' + encodeURIComponent(media[0].file) + '"></video>';
+  }
+  $("files").innerHTML = outs.map((o, i) =>
+    `<a class="dl ${i === 0 ? "primary" : ""}" href="/api/file?id=${job.id}&f=${encodeURIComponent(o.file)}&dl=1">
+       ⬇ ${o.label}</a>`).join("");
+
+  const rows = (job.preview || []).map(p =>
+    `<tr><td class="t">${p.t}s</td><td><div class="km">${esc(p.km)}</div>
+      <div class="src">${esc(p.src)}</div></td></tr>`).join("");
+  if (rows){
+    $("tablewrap").innerHTML = `<table><thead><tr><th>Time</th>
+      <th>Khmer translation / original</th></tr></thead><tbody>${rows}</tbody></table>`;
+  }
+  $("result").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function esc(s){
+  return (s || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+}
+
+fetch("/api/meta").then(r => r.json()).then(m => {
+  // disable models that are not downloaded yet
+  [...$("model").options].forEach(o => {
+    const info = (m.models || []).find(x => x.id === o.value);
+    if (info && !info.ready) o.textContent = o.textContent.replace("—", "— not installed —");
+  });
+}).catch(() => {});
+
+// deep link: /?job=<id> re-opens a finished job
+(() => {
+  const wanted = new URLSearchParams(location.search).get("job");
+  if (!wanted) return;
+  jobId = wanted;
+  $("prog").classList.remove("hide");
+  fetch("/api/job?id=" + encodeURIComponent(wanted))
+    .then(r => r.json())
+    .then(job => {
+      if (!job || job.error || !job.status){
+        $("msg").className = "msg err";
+        $("msg").textContent = "That job is no longer on disk (it was cleaned up).";
+        jobId = null;
+        return;
+      }
+      render(job);
+    }).catch(() => {
+      $("msg").className = "msg err";
+      $("msg").textContent = "Could not load that job.";
+      jobId = null;
+    });
+})();
+</script>
+</body>
+</html>

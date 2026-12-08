@@ -1,0 +1,12 @@
+# Downloaded tools and models — see "Setting up a fresh clone" in README
+models/
+bin/whisper/
+
+# Runtime data
+jobs/
+cache/
+__pycache__/
+*.pyc
+probe.mp3
+_frame.png
+*.log
