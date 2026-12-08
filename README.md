@@ -102,11 +102,8 @@ alternative `voice_female_soft.mp3` (same voice, warmer and slower).
 * **Burn Khmer subtitles into video** — renders the `.srt` into the picture
   (slower: the video is re-encoded).
 * **Accuracy model** — `base` is the default and is already downloaded.
-  For Chinese, `small` is noticeably better. Install it once:
-
-  ```powershell
-  curl.exe -L -o models\ggml-small.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small.bin
-  ```
+  For Chinese, `small` is noticeably better; that model is a local, optional
+  addition and is not distributed here.
 
   (`tiny` = fastest but weakest, `base` = 148 MB, `small` = 466 MB.)
 
