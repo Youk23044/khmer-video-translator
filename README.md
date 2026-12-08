@@ -124,8 +124,8 @@ alternative `voice_female_soft.mp3` (same voice, warmer and slower).
   The only real limits are free disk space and your patience: a 2-hour video
   takes a long time to transcribe. Measured here: receiving an 89 MB file kept
   the program at 60 MB of memory.
-* Downloading needs the `yt-dlp` package (`pip install yt-dlp`); it is already
-  installed here.
+* Link downloading relies on the `yt-dlp` downloader, which is part of the
+  local setup rather than of this repository.
 
 ## Files
 
